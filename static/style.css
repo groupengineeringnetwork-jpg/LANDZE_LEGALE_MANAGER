@@ -1,3 +1,848 @@
+
+/* ==================================================
+   LANDZE LEGAL MANAGER
+   DESIGN PREMIUM - CABINET DE MAITRE EDGARD LANDZE
+   ================================================== */
+
+:root {
+  --navy: #10243d;
+  --navy2: #1d3b5b;
+  --gold: #c6a76a;
+  --gold-light: #e5d3aa;
+  --bg: #f3f5f8;
+  --text: #26364a;
+  --muted: #7b8796;
+  --line: #e8edf2;
+  --white: #ffffff;
+  --green: #29966d;
+  --red: #c34d4d;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 14px/1.6 Inter, "Segoe UI", Arial, sans-serif;
+}
+
+/* ==================================================
+   IDENTITE VISUELLE
+   ================================================== */
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 0 8px 28px;
+  border-bottom: 1px solid #ffffff1c;
+  letter-spacing: 1.4px;
+}
+
+.brand b {
+  font-size: 17px;
+}
+
+.brand small {
+  display: block;
+  color: #b8c4d1;
+  font-size: 9px;
+  letter-spacing: 2.1px;
+}
+
+.brandmark {
+  width: 42px;
+  height: 42px;
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  display: grid;
+  place-items: center;
+  font-family: Georgia, serif;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.brandmark.big {
+  width: 60px;
+  height: 60px;
+  font-size: 25px;
+}
+
+/* ==================================================
+   MENU LATERAL
+   ================================================== */
+
+.sidebar {
+  position: fixed;
+  inset: 0 auto 0 0;
+  width: 250px;
+  background: linear-gradient(180deg, #10243d, #172f4b);
+  color: white;
+  padding: 26px 18px;
+  display: flex;
+  flex-direction: column;
+  z-index: 10;
+  box-shadow: 5px 0 25px rgba(10, 25, 44, .08);
+}
+
+.profile-mini {
+  padding: 22px 9px 16px;
+}
+
+.profile-mini b,
+.profile-mini small {
+  display: block;
+}
+
+.profile-mini small {
+  color: #aab8c7;
+  font-size: 12px;
+  margin-top: 3px;
+}
+
+nav {
+  display: grid;
+  gap: 6px;
+}
+
+nav a {
+  color: #d7e0e9;
+  text-decoration: none;
+  padding: 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  transition: .2s;
+}
+
+nav a:hover,
+nav a.active {
+  background: rgba(198, 167, 106, .18);
+  color: var(--gold-light);
+  padding-left: 17px;
+}
+
+.side-foot {
+  margin-top: auto;
+  color: #aab8c7;
+  font-size: 12px;
+  padding: 17px 9px;
+  border-top: 1px solid #ffffff1c;
+}
+
+.side-foot b {
+  color: white;
+}
+
+.side-foot small {
+  display: block;
+  margin-top: 4px;
+}
+
+.side-foot a {
+  display: block;
+  color: var(--gold);
+  margin-top: 18px;
+  text-decoration: none;
+}
+
+/* ==================================================
+   CONTENU PRINCIPAL
+   ================================================== */
+
+.main {
+  margin-left: 250px;
+  padding: 0 34px 35px;
+  max-width: 1750px;
+}
+
+header {
+  height: 104px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 26px;
+}
+
+header h2 {
+  margin: 2px 0 0;
+  font-size: 23px;
+  color: var(--navy);
+}
+
+.eyebrow {
+  font-size: 10px;
+  letter-spacing: 1.8px;
+  color: #8b96a4;
+  font-weight: 700;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #687789;
+  font-size: 12px;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  background: #39a879;
+  border-radius: 50%;
+}
+
+.avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #e9e1d1;
+  color: #7a6339;
+  display: grid;
+  place-items: center;
+  font-weight: bold;
+  margin-left: 8px;
+}
+
+/* ==================================================
+   BANNIERE D'ACCUEIL
+   ================================================== */
+
+.welcome {
+  background:
+    linear-gradient(110deg, rgba(15, 34, 57, .96), rgba(30, 62, 94, .84)),
+    url("https://images.unsplash.com/photo-1505664194779-8beaceb93744?auto=format&fit=crop&w=1600&q=85")
+    center/cover no-repeat;
+  border-radius: 14px;
+  color: white;
+  padding: 30px;
+  min-height: 185px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 22px;
+  overflow: hidden;
+  box-shadow: 0 10px 28px rgba(20, 36, 58, .13);
+}
+
+.welcome h1 {
+  font-size: 28px;
+  margin: 5px 0;
+}
+
+.welcome p {
+  margin: 0;
+  color: #c6d1dc;
+}
+
+.light {
+  color: var(--gold-light);
+}
+
+.welcome-icon {
+  font-size: 65px;
+  color: var(--gold);
+  opacity: .85;
+  padding: 0 30px;
+}
+
+/* ==================================================
+   CARTES STATISTIQUES
+   ================================================== */
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.stat,
+.panel {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+.stat {
+  padding: 21px;
+  box-shadow: 0 4px 15px rgba(20, 36, 58, .035);
+  transition: transform .2s, box-shadow .2s;
+}
+
+.stat:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 25px rgba(20, 36, 58, .09);
+}
+
+.stat span {
+  display: block;
+  color: #788697;
+  font-size: 12px;
+}
+
+.stat strong {
+  display: block;
+  font-size: 30px;
+  color: var(--navy);
+  margin: 7px 0 0;
+}
+
+.stat small {
+  color: #a1aab5;
+  font-size: 11px;
+}
+
+/* ==================================================
+   TABLEAU DE BORD
+   ================================================== */
+
+.grid-two {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 18px;
+  margin-bottom: 18px;
+}
+
+.panel {
+  padding: 22px;
+  margin-bottom: 18px;
+  box-shadow: 0 4px 15px rgba(20, 36, 58, .025);
+}
+
+.panel h3 {
+  font-size: 16px;
+  margin: 0 0 17px;
+  color: var(--navy);
+}
+
+.section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.section-head h3 {
+  margin: 4px 0 13px;
+}
+
+.text-link {
+  color: #987a43;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.text-link:hover {
+  text-decoration: underline;
+}
+
+/* ==================================================
+   TABLEAUX
+   ================================================== */
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  white-space: nowrap;
+}
+
+th {
+  text-align: left;
+  color: #8c98a6;
+  background: #fafbfd;
+  font-size: 10px;
+  letter-spacing: .8px;
+  text-transform: uppercase;
+  font-weight: 700;
+  padding: 13px 10px;
+  border-bottom: 1px solid var(--line);
+}
+
+td {
+  padding: 14px 10px;
+  border-bottom: 1px solid #f0f2f5;
+  font-size: 12px;
+}
+
+td a {
+  color: #927342;
+  text-decoration: none;
+}
+
+tbody tr:hover {
+  background: #f7f9fc;
+}
+
+tr:last-child td {
+  border-bottom: 0;
+}
+
+.pill {
+  display: inline-block;
+  padding: 5px 9px;
+  background: #f1f4f7;
+  color: #596a7d;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+/* ==================================================
+   FINANCES
+   ================================================== */
+
+.money-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 12px;
+}
+
+.money-row span {
+  color: #7e8a98;
+}
+
+.money-row b {
+  color: var(--navy);
+}
+
+.balance {
+  padding: 17px 0;
+}
+
+.balance span {
+  display: block;
+  color: #7e8a98;
+  font-size: 12px;
+}
+
+.balance strong {
+  font-size: 25px;
+  color: var(--green);
+}
+
+.balance small {
+  font-size: 11px;
+}
+
+/* ==================================================
+   ACTIONS RAPIDES
+   ================================================== */
+
+.quick {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.quick a {
+  padding: 11px 15px;
+  border: 1px solid #dfd3bb;
+  background: white;
+  color: #8c713f;
+  text-decoration: none;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  transition: .2s;
+}
+
+.quick a:hover {
+  background: var(--navy);
+  color: white;
+  border-color: var(--navy);
+}
+
+/* ==================================================
+   FORMULAIRES
+   ================================================== */
+
+.page-intro {
+  color: #7b8796;
+  margin: -13px 0 20px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 18px;
+}
+
+label {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  color: #59697a;
+  margin-bottom: 6px;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  border: 1px solid #dfe5eb;
+  border-radius: 7px;
+  padding: 11px 12px;
+  font-family: inherit;
+  font-size: 13px;
+  color: var(--text);
+  background: white;
+  outline: none;
+  transition: .2s;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(198, 167, 106, .15);
+}
+
+textarea {
+  resize: vertical;
+}
+
+.span-all {
+  grid-column: 1/-1;
+}
+
+/* ==================================================
+   BOUTONS
+   ================================================== */
+
+.btn {
+  display: inline-block;
+  border: 0;
+  border-radius: 7px;
+  padding: 11px 18px;
+  font-weight: 700;
+  font-size: 12px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.primary {
+  background: var(--navy);
+  color: white;
+}
+
+.primary:hover {
+  background: var(--navy2);
+  transform: translateY(-2px);
+}
+
+.outline {
+  border: 1px solid #d9c8a8;
+  color: #8d713e;
+  background: white;
+}
+
+.outline:hover {
+  background: #faf7f0;
+}
+
+.full {
+  width: 100%;
+  text-align: center;
+}
+
+/* ==================================================
+   MESSAGES ET DETAILS
+   ================================================== */
+
+.count {
+  color: #8a96a4;
+  font-size: 11px;
+}
+
+.empty {
+  padding: 25px;
+  text-align: center;
+  color: #9aa4af;
+}
+
+.flash {
+  padding: 12px 15px;
+  border-radius: 8px;
+  background: #e7f4ed;
+  color: #26764e;
+  margin: 0 0 16px;
+}
+
+.flash.error {
+  background: #fcebea;
+  color: #a23a36;
+}
+
+.back {
+  display: inline-block;
+  color: #8c713f;
+  text-decoration: none;
+  margin: 0 0 14px;
+}
+
+.detail-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.detail-head h1 {
+  font-size: 23px;
+  margin: 4px 0;
+}
+
+.detail-head p,
+.muted {
+  color: #84909e;
+}
+
+.narrow {
+  max-width: 650px;
+}
+
+.narrow p {
+  margin: 12px 0;
+}
+
+.narrow hr {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 22px 0;
+}
+
+.narrow input {
+  margin: 5px 0 14px;
+}
+
+.tiny {
+  font-size: 11px;
+  color: #9aa4af;
+}
+
+.center {
+  text-align: center;
+}
+
+/* ==================================================
+   PAGE DE CONNEXION
+   ================================================== */
+
+.main-login {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 30px;
+  background:
+    linear-gradient(
+      110deg,
+      rgba(10, 25, 44, .94),
+      rgba(17, 40, 65, .78)
+    ),
+    url("https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=2000&q=85")
+    center/cover no-repeat;
+}
+
+.login-wrap {
+  width: min(440px, 100%);
+  background: rgba(255, 255, 255, .98);
+  padding: 32px;
+  border-radius: 16px;
+  box-shadow: 0 25px 70px rgba(0, 0, 0, .30);
+}
+
+.login-brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+  color: var(--navy);
+  font-weight: 800;
+  letter-spacing: 1.3px;
+  margin-bottom: 30px;
+}
+
+.login-wrap h1 {
+  font-size: 27px;
+  color: var(--navy);
+  margin: 0;
+}
+
+.login-wrap > p {
+  margin: 7px 0 22px;
+  color: var(--muted);
+}
+
+.login-form {
+  padding: 25px;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+.login-form input {
+  margin-bottom: 16px;
+}
+
+.login-form button {
+  margin-top: 7px;
+}
+
+.main-login footer {
+  position: fixed;
+  bottom: 12px;
+  text-align: center;
+  width: 100%;
+  left: 0;
+  color: #e1e6ed;
+}
+
+/* ==================================================
+   PIED DE PAGE
+   ================================================== */
+
+footer {
+  text-align: center;
+  color: #a2acb7;
+  font-size: 10px;
+  padding: 22px 0 0;
+}
+
+/* ==================================================
+   RESPONSIVE - TABLETTES
+   ================================================== */
+
+@media(max-width: 1000px) {
+  .sidebar {
+    width: 210px;
+  }
+
+  .main {
+    margin-left: 210px;
+    padding: 0 20px 30px;
+  }
+
+  .stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .grid-two {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==================================================
+   RESPONSIVE - TELEPHONES
+   ================================================== */
+
+@media(max-width: 700px) {
+  .sidebar {
+    position: relative;
+    width: auto;
+    height: auto;
+    padding: 14px;
+  }
+
+  .brand {
+    padding-bottom: 12px;
+  }
+
+  .profile-mini {
+    padding: 10px;
+  }
+
+  .sidebar nav {
+    display: flex;
+    overflow-x: auto;
+    gap: 4px;
+  }
+
+  .sidebar nav a {
+    white-space: nowrap;
+    padding: 8px;
+  }
+
+  .side-foot {
+    display: none;
+  }
+
+  .main {
+    margin: 0;
+    padding: 0 13px 25px;
+  }
+
+  header {
+    height: 80px;
+  }
+
+  .header-right {
+    font-size: 0;
+  }
+
+  .stats {
+    gap: 9px;
+  }
+
+  .stat {
+    padding: 13px;
+  }
+
+  .stat strong {
+    font-size: 23px;
+  }
+
+  .welcome {
+    padding: 20px;
+    min-height: 150px;
+  }
+
+  .welcome h1 {
+    font-size: 22px;
+  }
+
+  .welcome-icon {
+    font-size: 42px;
+    padding: 0;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .span-all {
+    grid-column: auto;
+  }
+
+  .panel {
+    padding: 15px;
+  }
+
+  .detail-head {
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .detail-head h1 {
+    font-size: 18px;
+  }
+
+  .login-wrap {
+    padding: 23px 18px;
+  }
+
+  .main-login {
+    padding: 20px;
+  }
+}
 :root{--navy:#14243a;--navy2:#1d3554;--gold:#c6a76a;--bg:#f4f6f9;--text:#26364a;--muted:#7b8796;--line:#e8edf2;--white:#fff}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 Inter,Segoe UI,Arial,sans-serif}
 .sidebar{position:fixed;inset:0 auto 0 0;width:248px;background:var(--navy);color:#fff;padding:26px 18px;display:flex;flex-direction:column;z-index:2}
