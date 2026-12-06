@@ -1,0 +1,13 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block title %}LANDZE LEGAL MANAGER{% endblock %}</title><link rel="stylesheet" href="{{ url_for('static',filename='style.css') }}"></head>
+<body>{% if user %}<aside class="sidebar"><div class="brand"><div class="brandmark">LL</div><div><b>LANDZE</b><small>LEGAL MANAGER</small></div></div>
+<div class="profile-mini"><b>{{ user.name }}</b><small>{{ user.role }}</small></div>
+<nav><a href="{{ url_for('dashboard') }}">▦ Tableau de bord</a><a href="{{ url_for('cases') }}">▤ Dossiers</a>
+{% if user.role!='Client' %}<a href="{{ url_for('clients') }}">♙ Clients</a>{% endif %}
+{% if user.role in ['Administrateur','Huissier','Secrétariat'] %}<a href="{{ url_for('acts') }}">▧ Actes d'huissier</a><a href="{{ url_for('missions') }}">⌖ Missions</a><a href="{{ url_for('archives') }}">▣ Archives</a>{% endif %}
+{% if user.role in ['Administrateur','Comptable'] %}<a href="{{ url_for('finance') }}">₣ Comptabilité & caisse</a>{% endif %}
+{% if user.role=='Administrateur' %}<a href="{{ url_for('staff') }}">♧ Personnel & accès</a>{% endif %}
+<a href="{{ url_for('profile') }}">⚙ Mon profil</a></nav><div class="side-foot">Cabinet de Maître<br><b>Edgard LANDZE</b><small>Brazzaville · Congo</small><a href="{{ url_for('logout') }}">↪ Déconnexion</a></div></aside>{% endif %}
+<main class="{% if user %}main{% else %}main-login{% endif %}">{% if user %}<header><div><span class="eyebrow">ESPACE DE GESTION</span><h2>{% block heading %}Tableau de bord{% endblock %}</h2></div><div class="header-right"><span class="status-dot"></span> Espace sécurisé <span class="avatar">{{ user.name[:1]|upper }}</span></div></header>{% endif %}
+{% with messages=get_flashed_messages(with_categories=true) %}{% if messages %}{% for category,msg in messages %}<div class="flash {{ category }}">{{ msg }}</div>{% endfor %}{% endif %}{% endwith %}
+{% block content %}{% endblock %}<footer>© {{ now.year }} LANDZE LEGAL MANAGER · Cabinet de Maître Edgard LANDZE</footer></main></body></html>
