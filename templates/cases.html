@@ -1,1 +1,200 @@
-{% extends "base.html" %}{% block heading %}Dossiers judiciaires{% endblock %}{% block content %}<div class="page-intro"><p>Création, classement et suivi des dossiers du cabinet.</p></div>{% if not readonly %}<section class="panel"><h3>Ouvrir un dossier</h3><form method="post" class="form-grid"><div><label>Référence (facultatif)</label><input name="reference" placeholder="Générée automatiquement"></div><div><label>Intitulé du dossier *</label><input name="title" required></div><div><label>Client</label><select name="client_id"><option value="">— Sélectionner —</option>{% for c in clients %}<option value="{{ c.id }}">{{ c.name }}</option>{% endfor %}</select></div><div><label>Partie adverse</label><input name="opposing_party"></div><div><label>Juridiction</label><input name="court" placeholder="Ex. Tribunal de grande instance"></div><div><label>Nature du dossier</label><select name="case_type"><option>Civil</option><option>Commercial</option><option>Social</option><option>Recouvrement</option><option>Constat</option><option>Autre</option></select></div><div><label>Date d'ouverture</label><input type="date" name="opening_date"></div><div><label>Statut</label><select name="status"><option>Ouvert</option><option>En cours</option><option>En attente</option><option>Clôturé</option></select></div><div><label>Responsable</label><select name="assigned_to"><option value="">— Non attribué —</option>{% for s in staff %}<option value="{{ s.id }}">{{ s.name }}</option>{% endfor %}</select></div><div class="span-all"><label>Observations / résumé</label><textarea name="description" rows="2"></textarea></div><div class="span-all"><button class="btn primary">＋ Créer le dossier</button></div></form></section>{% endif %}<section class="panel"><div class="section-head"><h3>Registre des dossiers</h3><span class="count">{{ rows|length }} dossier(s)</span></div><div class="table-wrap"><table><thead><tr><th>Référence</th><th>Intitulé</th><th>Client</th><th>Juridiction</th><th>Statut</th><th></th></tr></thead><tbody>{% for r in rows %}<tr><td><b>{{ r.reference }}</b></td><td>{{ r.title }}</td><td>{{ r.client_name or '—' }}</td><td>{{ r.court or '—' }}</td><td><span class="pill">{{ r.status }}</span></td><td><a class="text-link" href="{{ url_for('case_detail',case_id=r.id) }}">Ouvrir →</a></td></tr>{% else %}<tr><td colspan="6" class="empty">Aucun dossier enregistré.</td></tr>{% endfor %}</tbody></table></div></section>{% endblock %}
+
+{% extends "base.html" %}
+
+{% block heading %}Dossiers judiciaires{% endblock %}
+
+{% block content %}
+
+<div class="page-intro">
+    <div>
+        <h2>Gestion des dossiers judiciaires</h2>
+        <p>
+            Créez, classez et suivez les dossiers du cabinet
+            de Maître Edgard LANDZE.
+        </p>
+    </div>
+</div>
+
+{% if not readonly %}
+<section class="panel">
+    <div class="section-head">
+        <div>
+            <h3>＋ Ouvrir un nouveau dossier</h3>
+            <p>Renseignez les informations nécessaires à l'enregistrement.</p>
+        </div>
+    </div>
+
+    <form method="post" class="form-grid">
+
+        <div>
+            <label>Référence du dossier</label>
+            <input
+                name="reference"
+                placeholder="Générée automatiquement"
+            >
+        </div>
+
+        <div>
+            <label>Intitulé du dossier *</label>
+            <input
+                name="title"
+                placeholder="Ex. : Recouvrement de créance"
+                required
+            >
+        </div>
+
+        <div>
+            <label>Client</label>
+            <select name="client_id">
+                <option value="">— Sélectionner un client —</option>
+                {% for c in clients %}
+                <option value="{{ c.id }}">{{ c.name }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div>
+            <label>Partie adverse</label>
+            <input
+                name="opposing_party"
+                placeholder="Nom de la partie adverse"
+            >
+        </div>
+
+        <div>
+            <label>Juridiction compétente</label>
+            <input
+                name="court"
+                placeholder="Ex. : Tribunal de grande instance"
+            >
+        </div>
+
+        <div>
+            <label>Nature du dossier</label>
+            <select name="case_type">
+                <option>Civil</option>
+                <option>Commercial</option>
+                <option>Social</option>
+                <option>Recouvrement</option>
+                <option>Constat</option>
+                <option>Autre</option>
+            </select>
+        </div>
+
+        <div>
+            <label>Date d'ouverture</label>
+            <input type="date" name="opening_date">
+        </div>
+
+        <div>
+            <label>Statut du dossier</label>
+            <select name="status">
+                <option>Ouvert</option>
+                <option>En cours</option>
+                <option>En attente</option>
+                <option>Clôturé</option>
+            </select>
+        </div>
+
+        <div>
+            <label>Responsable du dossier</label>
+            <select name="assigned_to">
+                <option value="">— Non attribué —</option>
+                {% for s in staff %}
+                <option value="{{ s.id }}">{{ s.name }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="span-all">
+            <label>Observations et résumé du dossier</label>
+            <textarea
+                name="description"
+                rows="4"
+                placeholder="Saisissez les informations complémentaires..."
+            ></textarea>
+        </div>
+
+        <div class="span-all">
+            <button type="submit" class="btn primary">
+                ＋ Enregistrer le dossier
+            </button>
+        </div>
+
+    </form>
+</section>
+{% endif %}
+
+<section class="panel">
+
+    <div class="section-head">
+        <div>
+            <h3>Registre des dossiers</h3>
+            <p>Liste des dossiers judiciaires enregistrés dans le cabinet.</p>
+        </div>
+
+        <span class="count">
+            {{ rows|length }} dossier(s)
+        </span>
+    </div>
+
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Référence</th>
+                    <th>Intitulé du dossier</th>
+                    <th>Client</th>
+                    <th>Juridiction</th>
+                    <th>Statut</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for r in rows %}
+                <tr>
+                    <td>
+                        <b>{{ r.reference }}</b>
+                    </td>
+
+                    <td>
+                        {{ r.title }}
+                    </td>
+
+                    <td>
+                        {{ r.client_name or '—' }}
+                    </td>
+
+                    <td>
+                        {{ r.court or '—' }}
+                    </td>
+
+                    <td>
+                        <span class="pill">{{ r.status }}</span>
+                    </td>
+
+                    <td>
+                        <a
+                            class="text-link"
+                            href="{{ url_for('case_detail', case_id=r.id) }}"
+                        >
+                            Consulter →
+                        </a>
+                    </td>
+                </tr>
+
+                {% else %}
+                <tr>
+                    <td colspan="6" class="empty">
+                        Aucun dossier enregistré pour le moment.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+</section>
+
+{% endblock %}
