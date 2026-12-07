@@ -1,1 +1,175 @@
-{% extends "base.html" %}{% block heading %}Suivi des missions{% endblock %}{% block content %}<div class="page-intro"><p>Planification des déplacements, significations et interventions.</p></div><section class="panel"><h3>Planifier une mission</h3><form method="post" class="form-grid"><div><label>Objet *</label><input name="title" required></div><div><label>Dossier</label><select name="case_id"><option value="">— Aucun —</option>{% for c in cases %}<option value="{{ c.id }}">{{ c.reference }}</option>{% endfor %}</select></div><div><label>Lieu d'intervention</label><input name="location"></div><div><label>Date prévue</label><input type="date" name="scheduled_date"></div><div><label>Collaborateur</label><select name="assigned_to"><option value="">— À attribuer —</option>{% for s in staff %}<option value="{{ s.id }}">{{ s.name }}</option>{% endfor %}</select></div><div><label>Statut</label><select name="status"><option>À faire</option><option>En cours</option><option>Réalisée</option><option>Reportée</option></select></div><div class="span-all"><label>Instructions</label><textarea name="notes" rows="2"></textarea></div><div class="span-all"><button class="btn primary">Planifier</button></div></form></section><section class="panel"><h3>Planning des missions</h3><div class="table-wrap"><table><thead><tr><th>Mission</th><th>Dossier</th><th>Lieu</th><th>Date</th><th>Responsable</th><th>Statut</th></tr></thead><tbody>{% for r in rows %}<tr><td>{{ r.title }}</td><td>{{ r.reference or '—' }}</td><td>{{ r.location or '—' }}</td><td>{{ r.scheduled_date or '—' }}</td><td>{{ r.assigned_name or '—' }}</td><td><span class="pill">{{ r.status }}</span></td></tr>{% else %}<tr><td colspan="6">Aucune mission.</td></tr>{% endfor %}</tbody></table></div></section>{% endblock %}
+
+{% extends "base.html" %}
+
+{% block heading %}Suivi des missions{% endblock %}
+
+{% block content %}
+
+<div class="page-intro">
+    <div>
+        <h2>Gestion et suivi des missions</h2>
+        <p>
+            Planifiez les déplacements, les significations et les interventions
+            des collaborateurs du cabinet de Maître Edgard LANDZE.
+        </p>
+    </div>
+</div>
+
+<section class="panel">
+
+    <div class="section-head">
+        <div>
+            <h3>＋ Planifier une nouvelle mission</h3>
+            <p>Enregistrez les informations relatives à l'intervention.</p>
+        </div>
+    </div>
+
+    <form method="post" class="form-grid">
+
+        <div class="span-all">
+            <label>Objet de la mission *</label>
+            <input
+                type="text"
+                name="title"
+                placeholder="Ex. : Signification d'un acte judiciaire"
+                required
+            >
+        </div>
+
+        <div>
+            <label>Dossier judiciaire associé</label>
+            <select name="case_id">
+                <option value="">— Aucun dossier associé —</option>
+                {% for c in cases %}
+                <option value="{{ c.id }}">
+                    {{ c.reference }}
+                </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div>
+            <label>Lieu d'intervention</label>
+            <input
+                type="text"
+                name="location"
+                placeholder="Ville, quartier ou adresse"
+            >
+        </div>
+
+        <div>
+            <label>Date prévue</label>
+            <input type="date" name="scheduled_date">
+        </div>
+
+        <div>
+            <label>Collaborateur responsable</label>
+            <select name="assigned_to">
+                <option value="">— À attribuer —</option>
+                {% for s in staff %}
+                <option value="{{ s.id }}">
+                    {{ s.name }}
+                </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div>
+            <label>État de la mission</label>
+            <select name="status">
+                <option>À faire</option>
+                <option>En cours</option>
+                <option>Réalisée</option>
+                <option>Reportée</option>
+            </select>
+        </div>
+
+        <div class="span-all">
+            <label>Instructions et observations</label>
+            <textarea
+                name="notes"
+                rows="4"
+                placeholder="Précisez les instructions à suivre pour cette mission..."
+            ></textarea>
+        </div>
+
+        <div class="span-all">
+            <button type="submit" class="btn primary">
+                ＋ Enregistrer la mission
+            </button>
+        </div>
+
+    </form>
+
+</section>
+
+<section class="panel">
+
+    <div class="section-head">
+        <div>
+            <h3>Planning des missions</h3>
+            <p>Consultez les interventions programmées et leur avancement.</p>
+        </div>
+
+        <span class="count">
+            {{ rows|length }} mission(s)
+        </span>
+    </div>
+
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Objet de la mission</th>
+                    <th>Dossier</th>
+                    <th>Lieu d'intervention</th>
+                    <th>Date prévue</th>
+                    <th>Responsable</th>
+                    <th>Statut</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for r in rows %}
+                <tr>
+                    <td>
+                        <b>{{ r.title }}</b>
+                    </td>
+
+                    <td>
+                        {{ r.reference or '—' }}
+                    </td>
+
+                    <td>
+                        {{ r.location or '—' }}
+                    </td>
+
+                    <td>
+                        {{ r.scheduled_date or '—' }}
+                    </td>
+
+                    <td>
+                        {{ r.assigned_name or '—' }}
+                    </td>
+
+                    <td>
+                        <span class="pill">
+                            {{ r.status }}
+                        </span>
+                    </td>
+                </tr>
+
+                {% else %}
+                <tr>
+                    <td colspan="6" class="empty">
+                        Aucune mission enregistrée pour le moment.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+</section>
+
+{% endblock %}
