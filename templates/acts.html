@@ -1,1 +1,169 @@
-{% extends "base.html" %}{% block heading %}Actes d'huissier{% endblock %}{% block content %}<div class="page-intro"><p>Registre des actes à préparer, signifier et exécuter. Les modèles doivent être validés par le professionnel avant usage.</p></div><section class="panel"><h3>Enregistrer un acte</h3><form method="post" class="form-grid"><div><label>Dossier associé</label><select name="case_id"><option value="">— Aucun —</option>{% for c in cases %}<option value="{{ c.id }}">{{ c.reference }} · {{ c.title }}</option>{% endfor %}</select></div><div><label>Type d'acte *</label><select name="act_type" required><option>Signification</option><option>Sommation</option><option>Commandement</option><option>Procès-verbal de constat</option><option>Procès-verbal de saisie</option><option>Notification</option><option>Autre</option></select></div><div><label>Destinataire</label><input name="recipient"></div><div><label>Date</label><input type="date" name="act_date"></div><div><label>État</label><select name="status"><option>À préparer</option><option>Prêt à signifier</option><option>Signifié</option><option>Exécuté</option><option>En difficulté</option></select></div><div><label>Observations</label><input name="notes"></div><div class="span-all"><button class="btn primary">Enregistrer l'acte</button></div></form></section><section class="panel"><h3>Registre des actes</h3><div class="table-wrap"><table><thead><tr><th>Type</th><th>Dossier</th><th>Destinataire</th><th>Date</th><th>État</th><th>Notes</th></tr></thead><tbody>{% for r in rows %}<tr><td>{{ r.act_type }}</td><td>{{ r.reference or '—' }}</td><td>{{ r.recipient or '—' }}</td><td>{{ r.act_date or '—' }}</td><td><span class="pill">{{ r.status }}</span></td><td>{{ r.notes or '—' }}</td></tr>{% else %}<tr><td colspan="6">Aucun acte.</td></tr>{% endfor %}</tbody></table></div></section>{% endblock %}
+
+{% extends "base.html" %}
+
+{% block heading %}Actes d'huissier{% endblock %}
+
+{% block content %}
+
+<div class="page-intro">
+    <div>
+        <h2>Gestion des actes d'huissier</h2>
+        <p>
+            Préparez, enregistrez et suivez les actes du cabinet
+            de Maître Edgard LANDZE.
+        </p>
+        <p>
+            <strong>Important :</strong> les modèles d'actes doivent être
+            vérifiés et validés par le professionnel compétent avant utilisation.
+        </p>
+    </div>
+</div>
+
+<section class="panel">
+
+    <div class="section-head">
+        <div>
+            <h3>＋ Enregistrer un nouvel acte</h3>
+            <p>Renseignez les informations relatives à l'acte.</p>
+        </div>
+    </div>
+
+    <form method="post" class="form-grid">
+
+        <div class="span-all">
+            <label>Dossier judiciaire associé</label>
+            <select name="case_id">
+                <option value="">— Aucun dossier associé —</option>
+                {% for c in cases %}
+                <option value="{{ c.id }}">
+                    {{ c.reference }} · {{ c.title }}
+                </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div>
+            <label>Type d'acte *</label>
+            <select name="act_type" required>
+                <option>Signification</option>
+                <option>Sommation</option>
+                <option>Commandement</option>
+                <option>Procès-verbal de constat</option>
+                <option>Procès-verbal de saisie</option>
+                <option>Notification</option>
+                <option>Autre</option>
+            </select>
+        </div>
+
+        <div>
+            <label>Destinataire</label>
+            <input
+                type="text"
+                name="recipient"
+                placeholder="Nom du destinataire"
+            >
+        </div>
+
+        <div>
+            <label>Date de l'acte</label>
+            <input type="date" name="act_date">
+        </div>
+
+        <div>
+            <label>État d'avancement</label>
+            <select name="status">
+                <option>À préparer</option>
+                <option>Prêt à signifier</option>
+                <option>Signifié</option>
+                <option>Exécuté</option>
+                <option>En difficulté</option>
+            </select>
+        </div>
+
+        <div class="span-all">
+            <label>Observations et informations complémentaires</label>
+            <textarea
+                name="notes"
+                rows="3"
+                placeholder="Précisez les observations relatives à cet acte..."
+            ></textarea>
+        </div>
+
+        <div class="span-all">
+            <button type="submit" class="btn primary">
+                ＋ Enregistrer l'acte
+            </button>
+        </div>
+
+    </form>
+
+</section>
+
+<section class="panel">
+
+    <div class="section-head">
+        <div>
+            <h3>Registre des actes</h3>
+            <p>Suivi des actes enregistrés dans le cabinet.</p>
+        </div>
+
+        <span class="count">
+            {{ rows|length }} acte(s)
+        </span>
+    </div>
+
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Type d'acte</th>
+                    <th>Dossier associé</th>
+                    <th>Destinataire</th>
+                    <th>Date</th>
+                    <th>État</th>
+                    <th>Observations</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for r in rows %}
+                <tr>
+                    <td>
+                        <b>{{ r.act_type }}</b>
+                    </td>
+
+                    <td>
+                        {{ r.reference or '—' }}
+                    </td>
+
+                    <td>
+                        {{ r.recipient or '—' }}
+                    </td>
+
+                    <td>
+                        {{ r.act_date or '—' }}
+                    </td>
+
+                    <td>
+                        <span class="pill">{{ r.status }}</span>
+                    </td>
+
+                    <td>
+                        {{ r.notes or '—' }}
+                    </td>
+                </tr>
+
+                {% else %}
+                <tr>
+                    <td colspan="6" class="empty">
+                        Aucun acte enregistré pour le moment.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+</section>
+
+{% endblock %}
