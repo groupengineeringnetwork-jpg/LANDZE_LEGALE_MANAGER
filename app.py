@@ -241,19 +241,98 @@ def finance():
     totals=db().execute("""SELECT kind,COALESCE(SUM(amount),0) total FROM transactions GROUP BY kind""").fetchall()
     return render_template("finance.html",rows=rows,cases=db().execute("SELECT id,reference FROM cases").fetchall(),totals={r["kind"]:r["total"] for r in totals})
 
-@app.route("/staff", methods=["GET","POST"])
+
+@app.route("/staff", methods=["GET", "POST"])
 @roles_required("Administrateur")
 def staff():
-    if request.method=="POST":
+
+    if request.method == "POST":
+
+        action = request.form.get("action", "create")
+
+        # DESACTIVER OU REACTIVER UN COMPTE
+        if action in ("disable", "enable"):
+
+            try:
+                user_id = int(request.form.get("user_id", "0"))
+            except (TypeError, ValueError):
+                flash("Identifiant utilisateur invalide.", "error")
+                return redirect(url_for("staff"))
+
+            target = db().execute(
+                "SELECT id, name, role, active FROM users WHERE id=?",
+                (user_id,)
+            ).fetchone()
+
+            if not target:
+                flash("Utilisateur introuvable.", "error")
+
+            elif action == "disable" and user_id == session["user_id"]:
+                flash("Vous ne pouvez pas désactiver votre propre compte.", "error")
+
+            elif action == "disable" and target["role"] == "Administrateur":
+
+                admins = db().execute(
+                    "SELECT COUNT(*) FROM users WHERE role='Administrateur' AND active=1"
+                ).fetchone()[0]
+
+                if admins <= 1:
+                    flash("Impossible : il faut conserver au moins un administrateur actif.", "error")
+                else:
+                    db().execute(
+                        "UPDATE users SET active=0 WHERE id=?",
+                        (user_id,)
+                    )
+                    db().commit()
+                    log("Désactivation du compte : " + target["name"])
+                    flash("Compte désactivé.")
+
+            else:
+                new_status = 0 if action == "disable" else 1
+
+                db().execute(
+                    "UPDATE users SET active=? WHERE id=?",
+                    (new_status, user_id)
+                )
+                db().commit()
+
+                if new_status == 1:
+                    log("Réactivation du compte : " + target["name"])
+                    flash("Compte réactivé.")
+                else:
+                    log("Désactivation du compte : " + target["name"])
+                    flash("Compte désactivé.")
+
+            return redirect(url_for("staff"))
+
+        # CREATION D'UN COMPTE
         try:
-            db().execute("INSERT INTO users(name,username,password,role,email) VALUES(?,?,?,?,?)",
-              (request.form["name"],request.form["username"],generate_password_hash(request.form["password"]),
-               request.form["role"],request.form.get("email")))
-            db().commit(); flash("Compte utilisateur créé.")
-        except sqlite3.IntegrityError: flash("Ce nom d'utilisateur existe déjà.","error")
+            db().execute(
+                "INSERT INTO users(name,username,password,role,email) VALUES(?,?,?,?,?)",
+                (
+                    request.form["name"],
+                    request.form["username"],
+                    generate_password_hash(request.form["password"]),
+                    request.form["role"],
+                    request.form.get("email")
+                )
+            )
+
+            db().commit()
+            log("Création d'un compte utilisateur")
+            flash("Compte utilisateur créé.")
+
+        except sqlite3.IntegrityError:
+            flash("Ce nom d'utilisateur existe déjà.", "error")
+
         return redirect(url_for("staff"))
-    rows=db().execute("SELECT id,name,username,role,email,active FROM users ORDER BY id").fetchall()
-    return render_template("staff.html",rows=rows)
+
+    rows = db().execute(
+        "SELECT id,name,username,role,email,active FROM users ORDER BY id"
+    ).fetchall()
+
+    return render_template("staff.html", rows=rows)
+
 
 @app.route("/archives", methods=["GET","POST"])
 @roles_required("Administrateur","Huissier","Secrétariat")
