@@ -1,1 +1,140 @@
-{% extends "base.html" %}{% block heading %}Personnel & accès{% endblock %}{% block content %}<div class="page-intro"><p>Gestion des cinq comptes de démarrage et des accès par profil.</p></div><section class="panel"><h3>Créer un compte utilisateur</h3><form method="post" class="form-grid"><div><label>Nom complet *</label><input name="name" required></div><div><label>Identifiant *</label><input name="username" required></div><div><label>Mot de passe temporaire *</label><input name="password" type="password" minlength="10" required></div><div><label>Profil</label><select name="role">{% for r in roles if r!='Client' %}<option>{{ r }}</option>{% endfor %}</select></div><div><label>E-mail</label><input name="email" type="email"></div><div class="span-all"><button class="btn primary">Créer le compte</button></div></form></section><section class="panel"><h3>Comptes enregistrés</h3><div class="table-wrap"><table><thead><tr><th>Nom</th><th>Identifiant</th><th>Profil</th><th>E-mail</th><th>État</th></tr></thead><tbody>{% for r in rows %}<tr><td>{{ r.name }}</td><td>{{ r.username }}</td><td>{{ r.role }}</td><td>{{ r.email or '—' }}</td><td>{{ 'Actif' if r.active else 'Désactivé' }}</td></tr>{% endfor %}</tbody></table></div></section>{% endblock %}
+
+{% extends "base.html" %}
+
+{% block heading %}Personnel & gestion des accès{% endblock %}
+
+{% block content %}
+
+<div class="page-intro">
+    <p>
+        Gérez les collaborateurs du cabinet, créez leurs comptes
+        et contrôlez leurs niveaux d'accès à LANDZE LEGAL MANAGER.
+    </p>
+</div>
+
+<section class="panel">
+    <div class="detail-head">
+        <div>
+            <h3>Créer un compte utilisateur</h3>
+            <p>Enregistrer un nouveau collaborateur sur la plateforme.</p>
+        </div>
+    </div>
+
+    <form method="post" class="form-grid">
+
+        <div>
+            <label for="name">Nom complet *</label>
+            <input
+                id="name"
+                name="name"
+                type="text"
+                placeholder="Nom et prénom du collaborateur"
+                required
+            >
+        </div>
+
+        <div>
+            <label for="username">Identifiant de connexion *</label>
+            <input
+                id="username"
+                name="username"
+                type="text"
+                placeholder="Exemple : jean.landze"
+                required
+                autocomplete="username"
+            >
+        </div>
+
+        <div>
+            <label for="password">Mot de passe temporaire *</label>
+            <input
+                id="password"
+                name="password"
+                type="password"
+                minlength="10"
+                placeholder="Minimum 10 caractères"
+                required
+                autocomplete="new-password"
+            >
+            <small>Le mot de passe doit contenir au moins 10 caractères.</small>
+        </div>
+
+        <div>
+            <label for="role">Profil et niveau d'accès</label>
+            <select id="role" name="role">
+                {% for r in roles if r!='Client' %}
+                    <option>{{ r }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="span-all">
+            <label for="email">Adresse e-mail</label>
+            <input
+                id="email"
+                name="email"
+                type="email"
+                placeholder="nom@cabinet.com"
+                autocomplete="email"
+            >
+        </div>
+
+        <div class="span-all">
+            <button type="submit" class="btn primary">
+                Créer le compte utilisateur
+            </button>
+        </div>
+
+    </form>
+</section>
+
+<section class="panel">
+
+    <div class="detail-head">
+        <div>
+            <h3>Comptes utilisateurs enregistrés</h3>
+            <p>Liste des collaborateurs disposant d'un accès à la plateforme.</p>
+        </div>
+    </div>
+
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Nom complet</th>
+                    <th>Identifiant</th>
+                    <th>Profil</th>
+                    <th>Adresse e-mail</th>
+                    <th>État du compte</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for r in rows %}
+                <tr>
+                    <td><strong>{{ r.name }}</strong></td>
+                    <td>{{ r.username }}</td>
+                    <td><span class="pill">{{ r.role }}</span></td>
+                    <td>{{ r.email or '—' }}</td>
+                    <td>
+                        {% if r.active %}
+                            <span class="pill">Actif</span>
+                        {% else %}
+                            <span class="pill">Désactivé</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="5" class="empty">
+                        Aucun compte utilisateur enregistré.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+</section>
+
+{% endblock %}
