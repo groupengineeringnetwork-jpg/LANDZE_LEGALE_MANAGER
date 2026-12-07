@@ -1,1 +1,131 @@
-{% extends "base.html" %}{% block heading %}Gestion des clients{% endblock %}{% block content %}<div class="page-intro"><p>Répertoire des clients et parties représentées par le cabinet.</p></div><section class="panel"><h3>Ajouter un client</h3><form method="post" class="form-grid"><div><label>Nom complet / Raison sociale *</label><input name="name" required></div><div><label>Téléphone</label><input name="phone"></div><div><label>Adresse e-mail</label><input name="email" type="email"></div><div><label>Adresse</label><input name="address"></div><div class="span-all"><button class="btn primary">Enregistrer le client</button></div></form></section><section class="panel"><h3>Répertoire ({{ rows|length }})</h3><div class="table-wrap"><table><thead><tr><th>Nom</th><th>Téléphone</th><th>E-mail</th><th>Adresse</th></tr></thead><tbody>{% for r in rows %}<tr><td>{{ r.name }}</td><td>{{ r.phone or '—' }}</td><td>{{ r.email or '—' }}</td><td>{{ r.address or '—' }}</td></tr>{% else %}<tr><td colspan="4">Aucun client.</td></tr>{% endfor %}</tbody></table></div></section>{% endblock %}
+
+{% extends "base.html" %}
+
+{% block heading %}Gestion des clients{% endblock %}
+
+{% block content %}
+
+<div class="page-intro">
+    <div>
+        <h2>Répertoire des clients</h2>
+        <p>
+            Gérez les informations des particuliers et des entreprises
+            représentés par le cabinet de Maître Edgard LANDZE.
+        </p>
+    </div>
+</div>
+
+<section class="panel">
+    <div class="section-head">
+        <div>
+            <h3>＋ Enregistrer un nouveau client</h3>
+            <p>Complétez les informations d'identification et de contact.</p>
+        </div>
+    </div>
+
+    <form method="post" class="form-grid">
+
+        <div class="span-all">
+            <label>Nom complet / Raison sociale *</label>
+            <input
+                type="text"
+                name="name"
+                placeholder="Nom du client ou dénomination de l'entreprise"
+                required
+            >
+        </div>
+
+        <div>
+            <label>Numéro de téléphone</label>
+            <input
+                type="tel"
+                name="phone"
+                placeholder="Ex. : +242 06 000 00 00"
+            >
+        </div>
+
+        <div>
+            <label>Adresse e-mail</label>
+            <input
+                type="email"
+                name="email"
+                placeholder="exemple@email.com"
+            >
+        </div>
+
+        <div class="span-all">
+            <label>Adresse physique</label>
+            <input
+                type="text"
+                name="address"
+                placeholder="Ville, quartier, rue..."
+            >
+        </div>
+
+        <div class="span-all">
+            <button type="submit" class="btn primary">
+                ＋ Enregistrer le client
+            </button>
+        </div>
+
+    </form>
+</section>
+
+<section class="panel">
+
+    <div class="section-head">
+        <div>
+            <h3>Liste des clients</h3>
+            <p>Répertoire des clients enregistrés dans le cabinet.</p>
+        </div>
+
+        <span class="count">
+            {{ rows|length }} client(s)
+        </span>
+    </div>
+
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Nom / Raison sociale</th>
+                    <th>Téléphone</th>
+                    <th>Adresse e-mail</th>
+                    <th>Adresse physique</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for r in rows %}
+                <tr>
+                    <td>
+                        <b>{{ r.name }}</b>
+                    </td>
+
+                    <td>
+                        {{ r.phone or '—' }}
+                    </td>
+
+                    <td>
+                        {{ r.email or '—' }}
+                    </td>
+
+                    <td>
+                        {{ r.address or '—' }}
+                    </td>
+                </tr>
+
+                {% else %}
+                <tr>
+                    <td colspan="4" class="empty">
+                        Aucun client enregistré pour le moment.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+</section>
+
+{% endblock %}
