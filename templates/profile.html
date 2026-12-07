@@ -1,1 +1,32 @@
-{% extends "base.html" %}{% block heading %}Mon profil{% endblock %}{% block content %}<section class="panel narrow"><h3>Informations du compte</h3><p><b>Nom :</b> {{ u.name }}</p><p><b>Identifiant :</b> {{ u.username }}</p><p><b>Profil :</b> {{ u.role }}</p><p><b>E-mail :</b> {{ u.email or 'Non renseigné' }}</p><hr><h3>Modifier mon mot de passe</h3><form method="post"><label>Nouveau mot de passe (10 caractères minimum)</label><input type="password" name="password" minlength="10" required><button class="btn primary">Modifier le mot de passe</button></form></section>{% endblock %}
+
+{% extends "base.html" %}
+
+{% block heading %}Mon profil{% endblock %}
+
+{% block content %}
+
+<div class="page-intro">
+    <p>
+        Consultez les informations de votre compte et mettez à jour
+        votre mot de passe pour sécuriser votre accès à la plateforme.
+    </p>
+</div>
+
+<section class="panel narrow">
+
+    <div class="detail-head">
+        <div>
+            <h3>Informations personnelles</h3>
+            <p>Informations associées à votre compte utilisateur.</p>
+        </div>
+    </div>
+
+    <div class="profile-info">
+
+        <div class="profile-item">
+            <span>Nom complet</span>
+            <strong>{{ u.name }}</strong>
+        </div>
+
+        <div class="profile-item">
+            <span>Identifiant
