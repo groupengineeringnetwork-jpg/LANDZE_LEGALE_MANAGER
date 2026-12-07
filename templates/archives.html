@@ -1,1 +1,168 @@
-{% extends "base.html" %}{% block heading %}Archives numériques{% endblock %}{% block content %}<div class="page-intro"><p>Classement des pièces et documents liés aux dossiers. Formats acceptés : PDF, images, Word et Excel (16 Mo maximum).</p></div><section class="panel"><h3>Déposer un document</h3><form method="post" enctype="multipart/form-data" class="form-grid"><div><label>Fichier *</label><input type="file" name="file" required></div><div><label>Dossier associé</label><select name="case_id"><option value="">— Aucun —</option>{% for c in cases %}<option value="{{ c.id }}">{{ c.reference }}</option>{% endfor %}</select></div><div><label>Catégorie</label><select name="category"><option>Acte</option><option>Pièce justificative</option><option>Courrier</option><option>Contrat</option><option>Autre</option></select></div><div class="span-all"><button class="btn primary">Archiver le document</button></div></form></section><section class="panel"><h3>Documents archivés</h3><div class="table-wrap"><table><thead><tr><th>Document</th><th>Dossier</th><th>Catégorie</th><th>Date d'ajout</th><th></th></tr></thead><tbody>{% for r in rows %}<tr><td>{{ r.filename }}</td><td>{{ r.reference or '—' }}</td><td>{{ r.category or '—' }}</td><td>{{ r.uploaded_at }}</td><td><a class="text-link" href="{{ url_for('uploaded_file',name=r.stored_name) }}">Télécharger</a></td></tr>{% else %}<tr><td colspan="5">Aucun document archivé.</td></tr>{% endfor %}</tbody></table></div></section>{% endblock %}
+
+{% extends "base.html" %}
+
+{% block heading %}Archives numériques{% endblock %}
+
+{% block content %}
+
+<div class="page-intro">
+    <div>
+        <h2>Gestion des archives numériques</h2>
+        <p>
+            Centralisez et conservez les documents judiciaires et administratifs
+            du cabinet de Maître Edgard LANDZE.
+        </p>
+        <p>
+            Formats acceptés : PDF, images, Word et Excel.
+            Taille maximale : 16 Mo par fichier.
+        </p>
+    </div>
+</div>
+
+<!-- DEPOT DE DOCUMENTS -->
+
+<section class="panel">
+
+    <div class="section-head">
+        <div>
+            <h3>＋ Déposer un nouveau document</h3>
+            <p>
+                Ajoutez un document et associez-le à un dossier judiciaire.
+            </p>
+        </div>
+    </div>
+
+    <form
+        method="post"
+        enctype="multipart/form-data"
+        class="form-grid"
+    >
+
+        <div class="span-all">
+            <label>Fichier à archiver *</label>
+            <input
+                type="file"
+                name="file"
+                accept=".pdf,.jpg,.jpeg,.png,.doc,.docx,.xls,.xlsx"
+                required
+            >
+            <small>
+                Taille maximale autorisée : 16 Mo.
+            </small>
+        </div>
+
+        <div>
+            <label>Dossier judiciaire associé</label>
+            <select name="case_id">
+                <option value="">— Aucun dossier associé —</option>
+                {% for c in cases %}
+                <option value="{{ c.id }}">
+                    {{ c.reference }}
+                </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div>
+            <label>Catégorie du document</label>
+            <select name="category">
+                <option>Acte</option>
+                <option>Pièce justificative</option>
+                <option>Courrier</option>
+                <option>Contrat</option>
+                <option>Autre</option>
+            </select>
+        </div>
+
+        <div class="span-all">
+            <button type="submit" class="btn primary">
+                ＋ Archiver le document
+            </button>
+        </div>
+
+    </form>
+
+</section>
+
+<!-- REGISTRE DES ARCHIVES -->
+
+<section class="panel">
+
+    <div class="section-head">
+        <div>
+            <h3>Registre des documents archivés</h3>
+            <p>
+                Consultez les documents conservés dans les archives du cabinet.
+            </p>
+        </div>
+
+        <span class="count">
+            {{ rows|length }} document(s)
+        </span>
+    </div>
+
+    <div class="table-wrap">
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Nom du document</th>
+                    <th>Dossier associé</th>
+                    <th>Catégorie</th>
+                    <th>Date d'ajout</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for r in rows %}
+                <tr>
+
+                    <td>
+                        <b>{{ r.filename }}</b>
+                    </td>
+
+                    <td>
+                        {{ r.reference or '—' }}
+                    </td>
+
+                    <td>
+                        <span class="pill">
+                            {{ r.category or '—' }}
+                        </span>
+                    </td>
+
+                    <td>
+                        {{ r.uploaded_at }}
+                    </td>
+
+                    <td>
+                        <a
+                            class="text-link"
+                            href="{{ url_for('uploaded_file', name=r.stored_name) }}"
+                        >
+                            Télécharger ↓
+                        </a>
+                    </td>
+
+                </tr>
+
+                {% else %}
+                <tr>
+                    <td colspan="5" class="empty">
+                        Aucun document archivé pour le moment.
+                    </td>
+                </tr>
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+{% endblock %}
