@@ -7,31 +7,61 @@
 
 <div class="page-intro">
     <p>
-        Consultez les informations de votre compte et mettez à jour
-        votre mot de passe pour sécuriser votre accès à la plateforme.
+        Consultez les informations de votre compte et modifiez
+        votre mot de passe pour sécuriser votre accès.
     </p>
 </div>
 
 <section class="panel narrow">
 
-    <div class="detail-head">
+    <h3>Informations du compte</h3>
+
+    <p>
+        <strong>Nom complet :</strong>
+        {{ u.name }}
+    </p>
+
+    <p>
+        <strong>Identifiant :</strong>
+        {{ u.username }}
+    </p>
+
+    <p>
+        <strong>Profil :</strong>
+        {{ u.role }}
+    </p>
+
+    <p>
+        <strong>E-mail :</strong>
+        {{ u.email or 'Non renseigné' }}
+    </p>
+
+    <hr>
+
+    <h3>Modifier mon mot de passe</h3>
+
+    <form method="post">
+
         <div>
-            <h3>Informations personnelles</h3>
-            <p>Informations associées à votre compte utilisateur.</p>
-        </div>
-    </div>
+            <label for="password">
+                Nouveau mot de passe (10 caractères minimum)
+            </label>
 
-    <div class="profile-info">
-
-        <div class="profile-item">
-            <span>Nom complet</span>
-            <strong>{{ u.name }}</strong>
-        </div>
-
-        <div class="profile-item">
-            <span>Identifiant</span>
-            <strong>{{ u.username }}</strong>
+            <input
+                id="password"
+                type="password"
+                name="password"
+                minlength="10"
+                required
+            >
         </div>
 
-        <div class="profile-item">
-            <
+        <button type="submit" class="btn primary">
+            Modifier le mot de passe
+        </button>
+
+    </form>
+
+</section>
+
+{% endblock %}
