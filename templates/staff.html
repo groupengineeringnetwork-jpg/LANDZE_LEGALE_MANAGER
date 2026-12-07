@@ -13,55 +13,31 @@
 </div>
 
 <section class="panel">
-    <div class="detail-head">
-        <div>
-            <h3>Créer un compte utilisateur</h3>
-            <p>Enregistrer un nouveau collaborateur sur la plateforme.</p>
-        </div>
-    </div>
+
+    <h3>Créer un compte utilisateur</h3>
 
     <form method="post" class="form-grid">
 
+        <input type="hidden" name="action" value="create">
+
         <div>
-            <label for="name">Nom complet *</label>
-            <input
-                id="name"
-                name="name"
-                type="text"
-                placeholder="Nom et prénom du collaborateur"
-                required
-            >
+            <label>Nom complet *</label>
+            <input name="name" required placeholder="Nom et prénom">
         </div>
 
         <div>
-            <label for="username">Identifiant de connexion *</label>
-            <input
-                id="username"
-                name="username"
-                type="text"
-                placeholder="Exemple : jean.landze"
-                required
-                autocomplete="username"
-            >
+            <label>Identifiant *</label>
+            <input name="username" required placeholder="Identifiant de connexion">
         </div>
 
         <div>
-            <label for="password">Mot de passe temporaire *</label>
-            <input
-                id="password"
-                name="password"
-                type="password"
-                minlength="10"
-                placeholder="Minimum 10 caractères"
-                required
-                autocomplete="new-password"
-            >
-            <small>Le mot de passe doit contenir au moins 10 caractères.</small>
+            <label>Mot de passe temporaire *</label>
+            <input name="password" type="password" minlength="10" required>
         </div>
 
         <div>
-            <label for="role">Profil et niveau d'accès</label>
-            <select id="role" name="role">
+            <label>Profil</label>
+            <select name="role">
                 {% for r in roles if r!='Client' %}
                     <option>{{ r }}</option>
                 {% endfor %}
@@ -69,53 +45,48 @@
         </div>
 
         <div class="span-all">
-            <label for="email">Adresse e-mail</label>
-            <input
-                id="email"
-                name="email"
-                type="email"
-                placeholder="nom@cabinet.com"
-                autocomplete="email"
-            >
+            <label>E-mail</label>
+            <input name="email" type="email" placeholder="Adresse e-mail">
         </div>
 
         <div class="span-all">
             <button type="submit" class="btn primary">
-                Créer le compte utilisateur
+                Créer le compte
             </button>
         </div>
 
     </form>
+
 </section>
 
 <section class="panel">
 
-    <div class="detail-head">
-        <div>
-            <h3>Comptes utilisateurs enregistrés</h3>
-            <p>Liste des collaborateurs disposant d'un accès à la plateforme.</p>
-        </div>
-    </div>
+    <h3>Comptes utilisateurs enregistrés</h3>
 
     <div class="table-wrap">
+
         <table>
             <thead>
                 <tr>
-                    <th>Nom complet</th>
+                    <th>Nom</th>
                     <th>Identifiant</th>
                     <th>Profil</th>
-                    <th>Adresse e-mail</th>
-                    <th>État du compte</th>
+                    <th>E-mail</th>
+                    <th>État</th>
+                    <th>Actions</th>
                 </tr>
             </thead>
 
             <tbody>
+
                 {% for r in rows %}
+
                 <tr>
                     <td><strong>{{ r.name }}</strong></td>
                     <td>{{ r.username }}</td>
-                    <td><span class="pill">{{ r.role }}</span></td>
+                    <td>{{ r.role }}</td>
                     <td>{{ r.email or '—' }}</td>
+
                     <td>
                         {% if r.active %}
                             <span class="pill">Actif</span>
@@ -123,16 +94,61 @@
                             <span class="pill">Désactivé</span>
                         {% endif %}
                     </td>
+
+                    <td>
+
+                        {% if r.active %}
+
+                            {% if r.id != session.get('user_id') %}
+
+                            <form method="post"
+                                  onsubmit="return confirm('Voulez-vous vraiment désactiver ce compte ?');">
+
+                                <input type="hidden" name="action" value="disable">
+                                <input type="hidden" name="user_id" value="{{ r.id }}">
+
+                                <button type="submit" class="btn outline">
+                                    Désactiver
+                                </button>
+
+                            </form>
+
+                            {% else %}
+                                <small>Compte actuel</small>
+                            {% endif %}
+
+                        {% else %}
+
+                            <form method="post"
+                                  onsubmit="return confirm('Voulez-vous réactiver ce compte ?');">
+
+                                <input type="hidden" name="action" value="enable">
+                                <input type="hidden" name="user_id" value="{{ r.id }}">
+
+                                <button type="submit" class="btn primary">
+                                    Réactiver
+                                </button>
+
+                            </form>
+
+                        {% endif %}
+
+                    </td>
                 </tr>
+
                 {% else %}
+
                 <tr>
-                    <td colspan="5" class="empty">
+                    <td colspan="6" class="empty">
                         Aucun compte utilisateur enregistré.
                     </td>
                 </tr>
+
                 {% endfor %}
+
             </tbody>
         </table>
+
     </div>
 
 </section>
